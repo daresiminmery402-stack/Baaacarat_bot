@@ -1,0 +1,6 @@
+telegram-info-bot/
+├── bot.py              # Main entry, handlers, scheduling
+├── content.py          # Content library + compliance validation
+├── config.py           # Environment configuration
+├── requirements.txt
+└── railway.toml        # Railway configuration (optional)
