@@ -1,0 +1,14 @@
+# Pseudocode logic
+try:
+    await bot.send_message(...)
+except RetryAfter as e:
+    await asyncio.sleep(e.retry_after)
+    retry()
+except BadRequest as e:
+    logger.error(f"Bad request: {e}")
+    # Do not retry, content or chat_id issue
+except NetworkError:
+    retry with backoff
+except TelegramError:
+    logger.error(...)
+    # Graceful degradation, do not crash
